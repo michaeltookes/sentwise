@@ -72,8 +72,8 @@ Prioritized list of planned features, improvements, and technical debt for **sen
      - T31-13 `eraseAllLocalData()` must clear `microsoftMailAuth.adminApproval`: after a consent or protocol-disabled failure the reset blank form still shows the erased mailbox's failure and its admin note exports that address (`AppState+GoogleSignIn.swift` ~183-184). Codex leftover, PR 136.
      - T31-14 Post-disconnect "remove Sentwise's access" link: after Disconnect/Remove of a Microsoft mailbox, offer the account.live.com/consent/Manage (personal) or myapps.microsoft.com (work/school) link so users can revoke the grant on Microsoft's side; copy drafted in docs/design/t31-10-microsoft-consent-copy.md (filed 2026-10-29 from the T31-10 Codex pass).
    - **US-9 — live mail proof**
-     - T31-9 `MicrosoftOAuthLiveTests` on Lucius' Mini (personal + M365 test mailboxes): refresh, IMAP, probe, send to self, Sent Items and Drafts checks.
-     - T31-11 Microsoft app registration in Entra (vendor-ops; owner Michael for the tenant sign-in): client id for MicrosoftOAuth.xcconfig, redirect http://localhost, scopes IMAP.AccessAsUser.All SMTP.Send offline_access openid email, personal + M365 test mailboxes; prerequisite for T31-9 live tests and the release secret.
+     - T31-9 **PARKED 2026-11-23 (owner decision: Sentwise is Google only; Microsoft sign-in waits for demand).** `MicrosoftOAuthLiveTests` on Lucius' Mini (personal + M365 test mailboxes): refresh, IMAP, probe, send to self, Sent Items and Drafts checks.
+     - T31-11 **PARKED 2026-11-23 (owner decision: Sentwise is Google only; Microsoft sign-in waits for demand).** Microsoft app registration in Entra (vendor-ops; owner Michael for the tenant sign-in): client id for MicrosoftOAuth.xcconfig, redirect http://localhost, scopes IMAP.AccessAsUser.All SMTP.Send offline_access openid email, personal + M365 test mailboxes; prerequisite for T31-9 live tests and the release secret.
    - **US-10 — consent and privacy copy**
      - T31-10 Consent copy block ✅ shipped 2026-10-29 (PR 138), see resolved.md; the sentwise.ai privacy-policy Microsoft section is filed in sentwise-landing-page (draft in docs/design/t31-10-microsoft-consent-copy.md), needed before the public flag.
    - **Done:** a Genkei-owned Outlook.com fixture signs in without a password, refresh rotation persists, offline cached-token launch works, revoked consent produces one reauthentication state, and the final accessibility/consent checks pass. Work/school support may remain gated as stated in the owner assumption.
@@ -678,7 +678,7 @@ Items whose fix lives in Lucius' QA workspace (Sentwise QA recipe, daily-summary
       - T135-7 Release wiring: repository variable `SENTWISE_SIGN_IN_FIRST`, set only by the owner after 134 is done; release-checklist line.
       - T135-8 View-state tests: flag off; flag on with Google; flag on without Google; existing app-password account; Microsoft-domain note.
 
-136. **Azure / Entra app registration and publisher verification for Microsoft sign-in** — *(Medium; prerequisite for item 31; owner + vendor-ops; filed 2026-10-28; brief section 6, questions A1, A2, A8)*
+136. **PARKED 2026-11-23 (owner decision: Sentwise is Google only; Microsoft sign-in waits for demand).** **Azure / Entra app registration and publisher verification for Microsoft sign-in** — *(Medium; prerequisite for item 31; owner + vendor-ops; filed 2026-10-28; brief section 6, questions A1, A2, A8)*
     Create the Microsoft Entra app registration (public client, loopback redirect, scopes per the architect), publisher domain and publisher verification, and record the client id in the build config. Michael owns the tenant and any verification payments.
     - Done when the architect's A1/A2 answers are implemented in the registration and a personal-account sign-in works against it.
     - Technical tasks (architecture `docs/architecture/sign-in-first.md` sections 5.5, 10 A1, R2):
